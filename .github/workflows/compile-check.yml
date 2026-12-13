@@ -125,5 +125,5 @@ jobs:
           sed -i "s/__THEOREM__/$(cat $GITHUB_WORKSPACE/theorem.txt)/; s|__DEPS__|$(cat $GITHUB_WORKSPACE/deps.txt)|" Measure.lean
           printf '\n#eval MeasureCanonical.measure\n' >> Measure.lean
           lake env lean --trust=0 -o Candidate.olean Candidate.lean > /dev/null 2>&1
-          LEAN_PATH="$PWD:$LEAN_PATH" lake env lean --trust=0 Measure.lean 2>&1 | tee measure.log
+          LEAN_PATH="$PWD:${LEAN_PATH:-}" lake env lean --trust=0 Measure.lean 2>&1 | tee measure.log
           grep -E "canonical size" measure.log || echo "MEASURE_FAILED"

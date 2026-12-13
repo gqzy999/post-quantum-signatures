@@ -40,8 +40,6 @@ jobs:
           assert slug.replace("-","").replace("_","").isalnum(), "bad slug"
           d = json.load(open(f"research/artifacts/{slug}.json"))
           imports = list(d["imports"])
-          for e in ["Common.QueryCost","Common.CostCombinators","Mathlib.Tactic"]:
-              if e not in imports: imports.append(e)
           parts = []
           for dep in d.get("dependencies") or []:
               found = None
